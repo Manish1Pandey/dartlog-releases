@@ -13,7 +13,7 @@
   <a href="https://dartlog.flutterdev.in"><b>Website</b></a> ·
   <a href="#install"><b>Install</b></a> ·
   <a href="#how-to-use-it">How to use it</a> ·
-  <a href="#whats-new-in-020">What's new</a> ·
+  <a href="#whats-new-in-030">What's new</a> ·
   <a href="#updating">Update</a> ·
   <a href="#troubleshooting">Help</a> ·
   <a href="https://github.com/Manish1Pandey/dartlog-releases/releases/latest">Download</a>
@@ -53,6 +53,9 @@ day** in a dashboard in your browser. So you can answer questions like:
 | 🔍 **Full detail** | Headers, bodies (with a JSON viewer), timings, errors, and copy as cURL. |
 | 🌊 **Waterfall** | See which calls ran at the same time, which waited for each other, and where time was lost. |
 | 📊 **Insights** | Error rate, slowest endpoints and busiest hours at a glance. |
+| ⏱️ **Performance** | Janky frames and lags, with the line of your own code that caused them. |
+| 🧬 **Dart models** | Generate Dart model classes from the JSON your app really received. |
+| 🧪 **Labs** | Twenty optional extras, each off until you switch it on. |
 | 🔒 **Private** | Everything stays on your computer. Passwords, tokens and card numbers are masked before saving, and you can test it. |
 | 📱 **Phones and emulators** | Android phones and emulators, iPhones and iOS simulators. |
 | 🧩 **VS Code** | A sidebar with today's requests, and DartLog in the Dart status menu. |
@@ -138,7 +141,64 @@ USB debugging" prompt on your phone).
 
 ![Headers and JSON body of one request](media/detail.png)
 
-## What's new in 0.2.0
+## What's new in 0.3.0
+
+### Performance: find the code behind a janky frame
+
+Open an app and click **Performance**. While your app runs in debug or profile
+mode, DartLog records every **janky frame** (a frame that took longer than
+16 ms) and every **lag** (a frame that started late because the app was busy).
+For each one it names the function in **your own code** that was running:
+class, method, file and line, with the path of calls that led there. Errors in
+the app's log are located the same way, from their stack.
+
+Events are grouped by place in your code, worst first, so you see straight
+away which build method or loop costs the most time.
+
+### Dart models from real traffic
+
+On an app's page, click **Generate Dart models**. DartLog writes model classes
+from the JSON your app actually received: plain Dart, `json_serializable` or
+Freezed. Fields that were sometimes missing or `null` become optional, numbers
+sent as text are read correctly, and responses with a `type` field become
+sealed classes. You can also get round-trip tests and a small typed client.
+
+The **Schema changes** tab shows how each endpoint's response changed over
+time: fields that appeared, disappeared or changed type.
+
+### Labs: optional extras
+
+**Settings → Labs** has twenty optional features, one switch each. While a
+lab is off, DartLog looks and works exactly as before. A few examples:
+
+- **Build comparison**: two versions of your app side by side, with slower
+  calls, new errors and bigger responses.
+- **API contract guard**: pin an endpoint's response shape and get told when a
+  field disappears or changes type.
+- **Privacy scanner** and **compliance report**: personal data sent in clear
+  text, plain HTTP and third-party domains, as a page or a PDF.
+- **AI assistant**: ask why a request failed; a model on your own computer
+  answers from masked data. Nothing leaves your machine.
+- **Test generator**: turn a recorded flow into a runnable Dart test with
+  mocked responses.
+
+### Clear data
+
+**Settings → Clear data** removes recorded requests for a range of dates
+(**Clear dates…**) or all of them (**Clear all data…**). DartLog shows how many
+requests will go before it deletes anything, and keeps your apps, settings and
+mocks. From a terminal: `python3 setup.py clear-data`.
+
+### Also new
+
+- **Flutter web:** apps started with `flutter run -d chrome` or `-d edge` are
+  recorded automatically, like phone apps.
+- **Windows:** DartLog now finds apps started with `flutter run` on Windows.
+- **iPhone over Wi-Fi:** iPhones debugged wirelessly are no longer missed.
+- **Setup shows its progress:** every step shows a percentage, and downloads
+  show their size and speed.
+
+## Also in DartLog
 
 ### Waterfall: see your app's calls on a timeline
 
